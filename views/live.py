@@ -18,8 +18,9 @@ st.title("Analiza na żywo")
 reason = live_unavailable_reason()
 if reason:
     examples, reviews = load_live_examples()
-    st.info(f"Analiza na żywo działa tylko przy lokalnym uruchomieniu, a tu jest niedostępna: {reason}. "
-            f"Poniżej wyniki takiej analizy zapisane wcześniej dla {len(examples)} produktów.", icon=":material/info:")
+    st.info(f"Analiza na żywo jest tu niedostępna: {reason}. Działa na komputerze z kartą graficzną NVIDIA "
+            f"i Ollamą. Poniżej wyniki takiej analizy zapisane wcześniej dla {len(examples)} produktów.",
+            icon=":material/info:")
     product_id = st.segmented_control("Zapisana analiza", list(examples), default=next(iter(examples)), required=True,
                                       format_func=lambda pid: shorten(examples[pid]["title"], 40))
     example = examples[product_id]

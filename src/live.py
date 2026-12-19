@@ -1,6 +1,7 @@
 """Live analysis of one product from a pasted Ceneo link: the reviews on its page, the four methods and a report.
 Works only locally: it needs the analysis libraries, the downloaded dictionary, a GPU and Ollama."""
 
+import shutil
 from collections.abc import Callable
 from importlib.util import find_spec
 
@@ -13,6 +14,9 @@ class LiveError(Exception):
 
 def unavailable_reason() -> str | None:
     """None when the live analysis can run here, otherwise the reason why not."""
+    # The NVIDIA driver installs nvidia-smi, so without it there is no GPU to use (e.g. Streamlit Community Cloud).
+    if not shutil.which("nvidia-smi"):
+        return "brak karty graficznej (GPU)"
     # Only check that the libraries are installed: importing PyTorch would slow down the first page load.
     if not all(find_spec(name) for name in ("ollama", "torch", "transformers", "sklearn", "simplemma", "bs4", "httpx")):
         return "brak bibliotek do analizy (`uv sync --all-groups`)"
