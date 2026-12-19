@@ -1,4 +1,4 @@
-"""One product on screen: tiles, the report for the manager and topics with quotes.
+"""One product on screen: key numbers, the report for the manager and topics with quotes.
 Shared by the Produkt page and the live analysis."""
 
 import altair as alt
@@ -7,27 +7,21 @@ import streamlit as st
 
 from src.app_data import LABEL_SIZE, SECTION_SPACE, readable
 from src.ceneo import product_link
-from src.formatting import INK, NEGATIVE, POSITIVE, SOURCE_LABELS, fmt_int, fmt_num, fmt_pct, md_escape, shorten
+from src.formatting import INK, NEGATIVE, POSITIVE, SOURCE_LABELS, fmt_int, fmt_num, md_escape, shorten
 from src.topics import TOPIC_LABELS, topic_summary
 
 
 def show_product(product_id: str, product: dict, reviews: pd.DataFrame, llm_model: str) -> None:
-    """product: title, ceneo_rating, ceneo_reviews and report (from products.json or the live analysis)."""
+    """product: ceneo_rating, ceneo_reviews and report (from products.json or the live analysis).
+    The product's name is shown by the caller."""
     report = product["report"]
-    st.markdown(f"**{md_escape(product['title'])}** · [strona produktu na Ceneo]({product_link(product_id)})")
-    # Short notes under the numbers instead of "?" tooltips, so they can be read without hovering.
-    tiles = [
-        ("Przeanalizowane opinie", f"{len(reviews)} z {fmt_int(product['ceneo_reviews'])}",
-         "Pierwsza strona opinii na Ceneo"),
-        ("Średnia ocena", f"{fmt_num(reviews['rating'].mean(), 1)} ★",
-         f"Wszystkie opinie: {fmt_num(product['ceneo_rating'], 1)} ★"),
-        ("Opinie pozytywne", fmt_pct((reviews["sentiment"] == "positive").mean()), "Ocena powyżej 3★"),
-        ("Opinie negatywne", fmt_pct((reviews["sentiment"] == "negative").mean()), "Ocena poniżej 3★"),
-    ]
-    for column, (label, value, note) in zip(st.columns(4), tiles):
-        with column.container(border=True, height="stretch"):
-            st.metric(label, value)
-            st.caption(note)
+    # One line instead of tiles, so the whole report fits on the first screen. Counts rather than percentages,
+    # as there are only about 10 reviews.
+    st.markdown(
+        f"**{len(reviews)} z {fmt_int(product['ceneo_reviews'])}** opinii z pierwszej strony "
+        f"[Ceneo]({product_link(product_id)}) · średnia **{fmt_num(reviews['rating'].mean(), 1)}\u00a0★** "
+        f"(wszystkie opinie: {fmt_num(product['ceneo_rating'], 1)}\u00a0★) · negatywne: "
+        f"**{(reviews['sentiment'] == 'negative').sum()} z {len(reviews)}**")
 
     st.space(SECTION_SPACE)
     st.subheader("Raport dla menedżera")
@@ -38,12 +32,13 @@ def show_product(product_id: str, product: dict, reviews: pd.DataFrame, llm_mode
     ):
         column.markdown(f"**{heading}**\n" + "\n".join(f"- {md_escape(item)}" for item in items))
         if not items:
-            column.caption(empty)
+            column.markdown(empty)
     st.caption(f"Raport napisał LLM ({llm_model}) na podstawie tematów i cytatów z opinii.")
 
     st.space(SECTION_SPACE)
     st.subheader("Tematy")
-    source = st.segmented_control("Źródło tematów", ["llm", "keywords"], default="llm", required=True,
+    sources = ["llm", "keywords"]
+    source = st.segmented_control("Źródło tematów", sources, default="llm", required=True,
                                   format_func=SOURCE_LABELS.get, key="topic_source")
     summary = topic_summary(reviews, source)
     chart_data = pd.DataFrame({
@@ -67,11 +62,16 @@ def show_product(product_id: str, product: dict, reviews: pd.DataFrame, llm_mode
     left = bars.transform_filter("datum.Wartość < 0").mark_text(align="right", dx=-4, fontSize=LABEL_SIZE).encode(
         text="Opinie:Q", color=alt.value(INK))
     st.altair_chart(readable((bars + right + left).properties(height=300)), width="stretch")
-    st.caption("Jedna opinia może dotyczyć kilku tematów.")
+    # Totals of both sources, so the difference can be read without adding up bars; the shown one in bold.
+    totals = {s: (summary if s == source else topic_summary(reviews, s))["reviews"].sum() for s in sources}
+    st.markdown("Wzmianki o tematach: " + " · ".join(
+        f"**{SOURCE_LABELS[s]} {totals[s]}**" if s == source else f"{SOURCE_LABELS[s]} {totals[s]}" for s in sources))
 
     for topic, label in TOPIC_LABELS.items():
         rows = summary[summary["topic"] == topic].set_index("polarity")
         praise, complaints = rows.loc["positive"], rows.loc["negative"]
+        if not praise["reviews"] and not complaints["reviews"]:
+            continue
         with st.expander(f"{label}: chwalą {praise['reviews']}, narzekają {complaints['reviews']}"):
             for column, heading, row in zip(st.columns(2, gap="large"), ["Chwalą", "Narzekają"], [praise, complaints]):
                 column.markdown(f"**{heading}**")

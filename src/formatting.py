@@ -9,7 +9,7 @@ METHOD_LABELS = {
     "llm": "LLM",
 }
 SENTIMENT_LABELS = {"negative": "negatywna", "neutral": "neutralna", "positive": "pozytywna"}
-SOURCE_LABELS = {"keywords": "Słownik słów kluczowych", "llm": "LLM"}
+SOURCE_LABELS = {"keywords": "Słowa kluczowe", "llm": "LLM"}
 
 # Aqua for praise and positive reviews, orange for complaints and negative ones (a pair checked for color
 # blindness; the bars carry numbers, as the light aqua is low-contrast). Gray for neutral, teal for the LLM.

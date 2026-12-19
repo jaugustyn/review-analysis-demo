@@ -12,7 +12,7 @@ from src.topics import TOPIC_LABELS
 
 MISS = "background-color: #FCE3D8"
 VIEWS = ["Wszystkie", "Metody się nie zgadzają", "Słownik się myli, LLM nie"]
-SHORT_LABELS = {"lexicon": "Słownik", "tfidf": "Klasyczne ML", "transformer": "Gotowy model", "llm": "LLM"}
+SHORT_LABELS = {"lexicon": "Słownik wydźwięku", "tfidf": "Klasyczne ML", "transformer": "Gotowy model", "llm": "LLM"}
 
 evaluated = load_demo()
 
@@ -23,7 +23,7 @@ def stars(rating: float) -> str:
 
 st.title("Opinie")
 
-view = st.segmented_control("Pokaż", VIEWS, default=VIEWS[1], required=True)
+view = st.segmented_control("Pokaż", VIEWS, default=VIEWS[2], required=True)
 verdicts = evaluated[[f"sent_{m}" for m in METHOD_LABELS]]
 if view == VIEWS[1]:
     shown = evaluated[verdicts.nunique(axis=1) > 1]
@@ -36,7 +36,6 @@ shown = shown.reset_index(drop=True)
 table = pd.DataFrame({
     "Ocena": shown["rating"].map(stars),
     "Opinia": shown["text"].map(lambda t: shorten(t, 140)),
-    "Produkt": shown["product_title"].map(lambda t: shorten(t, 60)),
     **{label: shown[f"sent_{m}"].map(SENTIMENT_LABELS) for m, label in SHORT_LABELS.items()},
 })
 misses = pd.DataFrame("", index=table.index, columns=table.columns)
@@ -46,9 +45,9 @@ event = st.dataframe(table.style.apply(lambda _: misses, axis=None), hide_index=
                      on_select="rerun", selection_mode="single-row", key=f"reviews-{view}",
                      column_config={
                          "Ocena": st.column_config.TextColumn(width=85),
-                         "Opinia": st.column_config.TextColumn(width=235),
-                         "Produkt": st.column_config.TextColumn(width=130),
-                         **{c: st.column_config.TextColumn(width=110) for c in SHORT_LABELS.values()},
+                         "Opinia": st.column_config.TextColumn(width=300),
+                         **{c: st.column_config.TextColumn(width=150 if m == "lexicon" else 110)
+                            for m, c in SHORT_LABELS.items()},
                      })
 st.caption(f"Liczba opinii: {len(shown)}. Kolorem zaznaczone pomyłki, czyli werdykt inny niż ocena klienta: "
            "poniżej 3★ negatywna, 3★ neutralna, powyżej 3★ pozytywna.")

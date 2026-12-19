@@ -8,7 +8,7 @@ import streamlit as st
 from src.app_data import live_unavailable_reason, load_live_examples
 from src.ceneo import product_link
 from src.config import LIVE_EXAMPLE_IDS, LLM_MODEL
-from src.formatting import fmt_seconds, shorten
+from src.formatting import fmt_seconds, md_escape, shorten
 from src.product_view import show_product
 
 EXAMPLE_LINK = product_link(LIVE_EXAMPLE_IDS[0])
@@ -46,5 +46,5 @@ if submitted and link:
 
 result = st.session_state.get("live_result")
 if result:
-    st.caption(f"Analiza zajęła {fmt_seconds(result['seconds'])}.")
+    st.markdown(f"**{md_escape(result['title'])}** · analiza zajęła {fmt_seconds(result['seconds'])}")
     show_product(result["product_id"], result, result["reviews"], LLM_MODEL)
