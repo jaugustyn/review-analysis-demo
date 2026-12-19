@@ -1,0 +1,67 @@
+{
+  "157145031": {
+    "title": "Apple iPhone 15 256GB Czarny",
+    "ceneo_rating": 4.85,
+    "ceneo_reviews": 49,
+    "report": {
+      "summary": "Produkt jest oceniany pozytywnie głównie ze względu na wysoką jakość wykonania, choć pojawiają się zastrzeżenia dotyczące przejrzystości opisu stanu urządzenia oraz kwestii faktur.",
+      "strengths": [
+        "Klienci bardzo wysoko oceniają jakość wykonania produktu.",
+        "Produkt jest chwalony za konkurencyjną cenę.",
+        "Obsługa zamówienia jest oceniana jako szybka i profesjonalna."
+      ],
+      "improvements": [
+        "Należy poprawić zgodność opisu z rzeczywistym stanem produktu, aby uniknąć rozbieżności z fakturą.",
+        "Wymagana jest poprawa w zakresie wystawiania faktur VAT.",
+        "Należy rozważyć optymalizację ceny, która dla niektórych klientów jest zbyt wysoka."
+      ],
+      "input_tokens": 487,
+      "output_tokens": 193
+    },
+    "seconds": 19.334704999928363,
+    "date": "2026-12-19"
+  },
+  "120596801": {
+    "title": "Soundcore Life Q30 Czarny",
+    "ceneo_rating": 4.65,
+    "ceneo_reviews": 26,
+    "report": {
+      "summary": "Produkt jest oceniany bardzo pozytywnie, głównie ze względu na korzystny stosunek ceny do jakości.",
+      "strengths": [
+        "Klienci chwalą wysoką jakość wykonania i ogólną konstrukcję produktu.",
+        "Produkt jest oceniany jako bardzo dobry wybór w swojej kategorii cenowej.",
+        "Użytkownicy doceniają parametry takie jak czas pracy na baterii, wygląd oraz funkcję ANC."
+      ],
+      "improvements": [
+        "Należy poprawić jakość materiałów użytych do produkcji przycisków.",
+        "Należy doprecyzować w opisie zakresu wyposażenia, szczególnie w kwestii dołączonego etui."
+      ],
+      "input_tokens": 437,
+      "output_tokens": 166
+    },
+    "seconds": 12.679056499968283,
+    "date": "2026-12-19"
+  },
+  "179040172": {
+    "title": "Dreame X50 Ultra Complete Biały",
+    "ceneo_rating": 4.49,
+    "ceneo_reviews": 51,
+    "report": {
+      "summary": "Produkt jest ogólnie dobrze oceniany, głównie dzięki wysokiej jakości wykonania, choć proces reklamacji budzi poważne zastrzeżenia.",
+      "strengths": [
+        "Klienci chwalą wysoką jakość materiałów i solidne wykonanie urządzenia.",
+        "Doceniana jest funkcja automatycznego suszenia i czyszczenia, która wpływa na żywotność sprzętu.",
+        "Pozytywnie oceniany jest dołączony do zestawu bogaty wybór akcesoriów."
+      ],
+      "improvements": [
+        "Należy poprawić proces reklamacji, który jest obecnie trudny i pozbawiony infolinii.",
+        "Warto dodać szybką instrukcję obsługi bezpośrednio w opakowaniu głównym.",
+        "Należy zadbać o lepszą kontrolę jakości produktów przed wysyłką, aby uniknąć dostarczania uszkodzonych egzemplarzy."
+      ],
+      "input_tokens": 449,
+      "output_tokens": 213
+    },
+    "seconds": 12.148174299974926,
+    "date": "2026-12-19"
+  }
+}

@@ -1,6 +1,6 @@
 """Głos Klienta – Streamlit entry point: page navigation.
 
-Run: uv run streamlit run app.py
+Run: uv run streamlit run app.py --server.port 8502
 """
 
 import streamlit as st

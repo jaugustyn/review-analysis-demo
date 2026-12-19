@@ -6,7 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.config import DEMO_RESULTS, EVAL_RESULTS, METRICS_PATH, PRODUCTS_RESULTS
+from src.config import DEMO_RESULTS, EVAL_RESULTS, LIVE_EXAMPLES, LIVE_REVIEWS, METRICS_PATH, PRODUCTS_RESULTS
 from src.formatting import INK
 
 SECTION_SPACE = 24  # px of extra space above each page section
@@ -37,6 +37,12 @@ def load_products() -> dict:
 @st.cache_data
 def load_metrics() -> dict:
     return json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+
+
+@st.cache_data
+def load_live_examples() -> tuple[dict, pd.DataFrame]:
+    """Recorded live analyses: products (as in products.json, plus date and seconds) and their reviews."""
+    return json.loads(LIVE_EXAMPLES.read_text(encoding="utf-8")), pd.read_parquet(LIVE_REVIEWS)
 
 
 @st.cache_data(ttl=60)

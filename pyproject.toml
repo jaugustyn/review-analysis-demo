@@ -11,8 +11,8 @@ dependencies = [
 ]
 
 [dependency-groups]
-# Computing the results and the live analysis: a machine with an NVIDIA GPU and Ollama.
-# The app itself (and Docker) needs only the base dependencies.
+# Computing the results and the live analysis: a machine with an NVIDIA GPU and Ollama; `uv sync --all-groups`.
+# The app itself (Docker, Streamlit Community Cloud) needs only the base dependencies, which `uv sync` installs.
 analysis = [
     "beautifulsoup4>=4.15.0",
     "httpx>=0.28.1",
@@ -23,9 +23,6 @@ analysis = [
     "torch>=2.14.1",
     "transformers>=5.20.2",
 ]
-
-[tool.uv]
-default-groups = ["analysis"]
 
 [[tool.uv.index]]
 name = "pytorch-cu130"

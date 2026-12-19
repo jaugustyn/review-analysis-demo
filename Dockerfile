@@ -10,9 +10,9 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 # Only the app's dependencies: the results are precomputed, so no PyTorch, models or LLM here.
 COPY pyproject.toml uv.lock .python-version ./
-RUN uv sync --locked --no-install-project --no-default-groups
+RUN uv sync --locked --no-install-project
 
 COPY . .
 
 EXPOSE 8502
-CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.headless=true"]
+CMD ["streamlit", "run", "app.py", "--server.port=8502", "--server.address=0.0.0.0", "--server.headless=true"]

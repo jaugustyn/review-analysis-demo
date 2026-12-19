@@ -21,9 +21,6 @@ textColor = "#E6F2F0"
 borderColor = "#2B6466"
 primaryColor = "#5FD3B0"
 
-[server]
-port = 8502  # 8501 is used by the fraud detection demo, so both can run side by side
-
 [client]
 toolbarMode = "minimal"
 

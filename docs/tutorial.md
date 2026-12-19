@@ -39,14 +39,18 @@ czyli zwykle 10 opinii w kolejności wybranej przez Ceneo.
 Tu wklejasz link do dowolnego produktu na Ceneo. Aplikacja pobiera stronę produktu i liczy wszystko od nowa
 dla opinii z jej pierwszej strony: cztery metody, tematy i raport. Wynik wygląda tak samo jak na ekranie Produkt.
 
-- Działa tylko przy lokalnym uruchomieniu, z kartą graficzną i Ollamą. W Dockerze ekran wyjaśnia, czego brakuje.
+- Działa tylko przy lokalnym uruchomieniu, z kartą graficzną i Ollamą. Bez nich (np. w Dockerze) ekran wyjaśnia,
+  czego brakuje, i pokazuje zapisane wcześniej analizy trzech produktów: smartfonu, słuchawek i robota sprzątającego
+  (zrzut wyżej). Nad wynikiem jest data analizy i czas, jaki zajęła.
 - Kolejne strony opinii Ceneo otwiera tylko w przeglądarce, po automatycznym sprawdzeniu, czy to nie bot,
   więc analizujemy tylko pierwszą stronę.
-- Analiza 10 opinii trwa ok. pół minuty. Pierwsza po dłuższej przerwie jest wolniejsza, bo Ollama musi wczytać model.
+- Analiza 10 opinii trwa kilkanaście sekund. Pierwsza po dłuższej przerwie trwa ok. 45 s, bo trzeba wczytać modele.
 
-**Spróbuj:** wklej przykładowy link spod pola (Apple iPhone 15 256GB) i kliknij **Analizuj**. Zobaczysz 10 z 49
-opinii ze średnią 4,6★. Raport wskaże jako problem zgodność z opisem i faktury – jeden klient dostał telefon,
-który według rachunku był używany, i nie dostał faktury VAT.
+**Spróbuj:** wklej przykładowy link spod pola (Apple iPhone 15 256GB) i kliknij **Analizuj** albo wybierz jego zapisaną
+analizę. Zobaczysz 10 z 49 opinii ze średnią 4,6★. Raport wskaże jako problem zgodność z opisem i faktury – w jednej
+opinii telefon według rachunku był używany, a sklep nie wystawił faktury VAT. W zapisanej analizie robota
+Dreame X50 Ultra Complete są dwie opinie po 0,5★: w jednej klientka dostała uszkodzony egzemplarz, w drugiej robot
+zepsuł się po dwóch tygodniach, a reklamacja to „droga przez mękę”, bez infolinii.
 
 **Ograniczenie LLM:** porównuj zalety z raportu z wykresem tematów. Zdarza się, że model wymienia jako zaletę
 temat, który więcej opinii krytykuje, niż chwali. Raport warto czytać razem z liczbami i cytatami.

@@ -15,17 +15,17 @@ def unavailable_reason() -> str | None:
     """None when the live analysis can run here, otherwise the reason why not."""
     # Only check that the libraries are installed: importing PyTorch would slow down the first page load.
     if not all(find_spec(name) for name in ("ollama", "torch", "transformers", "sklearn", "simplemma", "bs4", "httpx")):
-        return "brak bibliotek do analizy – uruchom aplikację lokalnie po `uv sync`"
+        return "brak bibliotek do analizy (`uv sync --all-groups`)"
     if not LEXICON_PATH.exists() or not TFIDF_PATH.exists():
-        return "brak słownika lub modelu TF-IDF – uruchom `prepare_data.py` i `analyze.py`"
+        return "brak słownika lub modelu TF-IDF (`prepare_data.py` i `analyze.py`)"
     try:
         import ollama
 
         models = [m.model for m in ollama.Client(host=OLLAMA_URL).list().models]
     except Exception:
-        return "Ollama nie działa – uruchom ją (`ollama serve`)"
+        return "Ollama nie działa (`ollama serve`)"
     if LLM_MODEL not in models:
-        return f"w Ollamie brakuje modelu {LLM_MODEL} – pobierz go (`ollama pull {LLM_MODEL}`)"
+        return f"w Ollamie brakuje modelu {LLM_MODEL} (`ollama pull {LLM_MODEL}`)"
     return None
 
 

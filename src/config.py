@@ -22,6 +22,9 @@ DEMO_RESULTS = PRECOMPUTED_DIR / "demo_reviews.parquet"
 EVAL_RESULTS = PRECOMPUTED_DIR / "eval_reviews.parquet"
 PRODUCTS_RESULTS = PRECOMPUTED_DIR / "products.json"
 METRICS_PATH = PRECOMPUTED_DIR / "metrics.json"
+# Live analyses recorded by record_live.py, shown where the live analysis cannot run
+LIVE_EXAMPLES = PRECOMPUTED_DIR / "live_examples.json"
+LIVE_REVIEWS = PRECOMPUTED_DIR / "live_reviews.parquet"
 
 MODELS_DIR = ROOT / "models"  # TF-IDF model for the live analysis (not in git)
 TFIDF_PATH = MODELS_DIR / "tfidf.joblib"
@@ -43,7 +46,12 @@ DEMO_PRODUCT_IDS = [
     "130004065",  # hair dryer
 ]
 CENEO_PAUSE = 3  # seconds between product pages fetched one after another
-LIVE_EXAMPLE_LINK = "https://www.ceneo.pl/157145031"  # Apple iPhone 15 256GB, not a demo product
+# Not demo products. Their live analysis is recorded by record_live.py; the first is the example under the link field.
+LIVE_EXAMPLE_IDS = [
+    "157145031",  # smartphone
+    "120596801",  # headphones
+    "179040172",  # robot vacuum cleaner
+]
 
 # Multilingual, trained on product reviews (1–5 stars). A Polish model (Voicelab HerBERT) scored much higher,
 # but it was most likely trained on Allegro Reviews, so it cannot be compared fairly on that data.

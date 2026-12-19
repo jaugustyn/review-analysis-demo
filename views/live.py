@@ -1,24 +1,36 @@
-"""Live analysis: a pasted Ceneo link, the four methods on the reviews from the product's page."""
+"""Live analysis: a pasted Ceneo link, the four methods on the reviews from the product's page.
+Where it cannot run (no GPU or Ollama), the page shows the recorded analyses of a few products instead."""
+
+from datetime import date
 
 import streamlit as st
 
-from src.app_data import live_unavailable_reason
-from src.config import LIVE_EXAMPLE_LINK, LLM_MODEL
-from src.formatting import fmt_seconds
+from src.app_data import live_unavailable_reason, load_live_examples
+from src.ceneo import product_link
+from src.config import LIVE_EXAMPLE_IDS, LLM_MODEL
+from src.formatting import fmt_seconds, shorten
 from src.product_view import show_product
+
+EXAMPLE_LINK = product_link(LIVE_EXAMPLE_IDS[0])
 
 st.title("Analiza na żywo")
 
 reason = live_unavailable_reason()
 if reason:
-    st.info(f"Analiza na żywo działa tylko przy lokalnym uruchomieniu. Teraz jest niedostępna: {reason}.",
-            icon=":material/info:")
+    examples, reviews = load_live_examples()
+    st.info(f"Analiza na żywo działa tylko przy lokalnym uruchomieniu, a tu jest niedostępna: {reason}. "
+            f"Poniżej wyniki takiej analizy zapisane wcześniej dla {len(examples)} produktów.", icon=":material/info:")
+    product_id = st.segmented_control("Zapisana analiza", list(examples), default=next(iter(examples)), required=True,
+                                      format_func=lambda pid: shorten(examples[pid]["title"], 40))
+    example = examples[product_id]
+    st.caption(f"Analiza z {date.fromisoformat(example['date']):%d.%m.%Y} trwała {fmt_seconds(example['seconds'])}.")
+    show_product(product_id, example, reviews[reviews["product_id"] == product_id], LLM_MODEL)
     st.stop()
 
 with st.form("live"):
-    link = st.text_input("Link do dowolnego produktu na Ceneo", placeholder=LIVE_EXAMPLE_LINK)
+    link = st.text_input("Link do dowolnego produktu na Ceneo", placeholder=EXAMPLE_LINK)
     submitted = st.form_submit_button("Analizuj", type="primary")
-st.caption(f"Analizujemy pierwszą stronę opinii, zwykle 10. Przykład: `{LIVE_EXAMPLE_LINK}`")
+st.caption(f"Analizujemy pierwszą stronę opinii, zwykle 10. Przykład: `{EXAMPLE_LINK}`")
 
 if submitted and link:
     from src.live import LiveError, analyse_link

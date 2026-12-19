@@ -12,7 +12,8 @@ z nich.
 - **Produkt** – zalety i skargi jednego z 10 produktów demo z Ceneo.pl według tematów, z cytatami, do wyboru
   ze słownika albo z LLM, oraz raport dla menedżera.
 - **Analiza na żywo** – wklejasz link do dowolnego produktu na Ceneo, a aplikacja pobiera jego opinie i liczy
-  to samo (tylko przy lokalnym uruchomieniu).
+  to samo. Działa tylko przy lokalnym uruchomieniu; gdzie indziej ekran pokazuje zapisane wcześniej analizy
+  trzech produktów.
 - **Porównanie metod** – trafność, F1 i czas analizy 1000 opinii dla czterech metod, szacunek kosztu
   LLM w płatnych API oraz ręczna ocena tematów ze słownika i z LLM.
 - **Opinie** – opinie produktów demo z werdyktem każdej metody; widać, gdzie która metoda się myli.
@@ -41,9 +42,8 @@ W repozytorium są tylko opinie potrzebne aplikacji (folder `precomputed/`).
 docker compose up --build
 ```
 
-Aplikacja: http://localhost:8502 (także przy uruchomieniu lokalnym). Wyniki są policzone wcześniej,
-więc nie trzeba karty graficznej ani LLM.
-Analiza na żywo nie działa w Dockerze.
+Aplikacja: http://localhost:8502. Wyniki są policzone wcześniej, więc nie trzeba karty graficznej ani LLM.
+Analiza na żywo nie działa w Dockerze – ekran pokazuje zapisane wcześniej analizy trzech produktów.
 
 ## Uruchomienie lokalne (z analizą na żywo)
 
@@ -51,16 +51,17 @@ Wymagania: Python 3.12, [uv](https://docs.astral.sh/uv/), karta NVIDIA z co najm
 i sterownikiem dla CUDA 13 oraz [Ollama](https://ollama.com) w wersji 0.40 lub nowszej.
 
 ```bash
-uv sync
+uv sync --all-groups                 # z bibliotekami do analizy (PyTorch, transformers, Ollama...)
 ollama pull gemma4:12b               # model z LLM_MODEL w src/config.py
 uv run python prepare_data.py        # pobiera dane i opinie produktów demo z Ceneo
 uv run python analyze.py             # liczy 4 metody od nowa (ok. 20 min)
-uv run streamlit run app.py          # aplikacja
+uv run streamlit run app.py --server.port 8502   # aplikacja: http://localhost:8502
 uv run python report.py              # opcjonalnie: odświeża results/
+uv run python record_live.py         # opcjonalnie: zapisuje od nowa przykładowe analizy na żywo
 ```
 
-Sama aplikacja działa od razu po `uv sync`, bo wyniki są w repozytorium. `prepare_data.py` i `analyze.py`
-są potrzebne do analizy na żywo i do przeliczenia wyników. Produkty demo to lista identyfikatorów z Ceneo
+Sama aplikacja działa od razu po zwykłym `uv sync` (bez bibliotek do analizy), bo wyniki są w repozytorium.
+`prepare_data.py` i `analyze.py` są potrzebne do analizy na żywo i do przeliczenia wyników. Produkty demo to lista identyfikatorów z Ceneo
 w `src/config.py` (`DEMO_PRODUCT_IDS`) – po jej zmianie uruchom oba skrypty ponownie.
 
 Ollama domyślnie odpowiada na jedno zapytanie naraz. Aplikacja wysyła cztery, więc z ustawioną zmienną
@@ -92,6 +93,7 @@ views/              cztery ekrany aplikacji
 prepare_data.py     pobranie Allegro Reviews, słownika i opinii produktów demo z Ceneo
 analyze.py          cztery metody na opiniach testowych i produktach demo → precomputed/
 report.py           podsumowanie wyników: tabele i wykresy (results/)
+record_live.py      zapis analizy na żywo kilku produktów (LIVE_EXAMPLE_IDS) dla ekranu bez karty i Ollamy
 precomputed/        policzone wyniki, które czyta aplikacja
 results/            summary.md, wykresy i próbka do ręcznej oceny tematów
 docs/               tutorial ze zrzutami ekranu
