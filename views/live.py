@@ -8,7 +8,6 @@ from src.formatting import fmt_seconds
 from src.product_view import show_product
 
 st.title("Analiza na żywo")
-st.caption("Wklej link do dowolnego produktu na Ceneo, a aplikacja przeanalizuje jego opinie.")
 
 reason = live_unavailable_reason()
 if reason:
@@ -17,13 +16,9 @@ if reason:
     st.stop()
 
 with st.form("live"):
-    link = st.text_input(
-        "Link do produktu na Ceneo", placeholder=LIVE_EXAMPLE_LINK,
-        help="Bierzemy opinie z pierwszej strony produktu na Ceneo (zwykle 10, w kolejności wybranej przez Ceneo). "
-             "Kolejne strony Ceneo otwiera tylko w przeglądarce, po automatycznym sprawdzeniu, czy to nie bot.",
-    )
+    link = st.text_input("Link do dowolnego produktu na Ceneo", placeholder=LIVE_EXAMPLE_LINK)
     submitted = st.form_submit_button("Analizuj", type="primary")
-st.caption(f"Przykład: `{LIVE_EXAMPLE_LINK}`")
+st.caption(f"Analizujemy pierwszą stronę opinii, zwykle 10. Przykład: `{LIVE_EXAMPLE_LINK}`")
 
 if submitted and link:
     from src.live import LiveError, analyse_link

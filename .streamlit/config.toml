@@ -12,6 +12,7 @@ blueBackgroundColor = "#E1F0EC"
 blueTextColor = "#0E5F58"
 font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, sans-serif"
 headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&display=swap, sans-serif"
+baseFontSize = 18  # default 16; larger text is easier to read
 
 [theme.sidebar]
 backgroundColor = "#0F3B3C"

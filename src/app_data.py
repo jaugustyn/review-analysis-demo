@@ -9,11 +9,14 @@ import streamlit as st
 from src.config import DEMO_RESULTS, EVAL_RESULTS, METRICS_PATH, PRODUCTS_RESULTS
 from src.formatting import INK
 
+SECTION_SPACE = 24  # px of extra space above each page section
+LABEL_SIZE = 15  # px of chart text
+
 
 def readable(chart: alt.TopLevelMixin) -> alt.TopLevelMixin:
-    """Larger, darker chart text than the default, so it reads well on a projector."""
-    return (chart.configure_axis(labelFontSize=13, titleFontSize=13, labelColor=INK, titleColor=INK)
-            .configure_legend(labelFontSize=13, labelColor=INK))
+    """Larger, darker chart text than the default, so it is easier to read."""
+    return (chart.configure_axis(labelFontSize=LABEL_SIZE, titleFontSize=LABEL_SIZE, labelColor=INK, titleColor=INK)
+            .configure_legend(labelFontSize=LABEL_SIZE, labelColor=INK))
 
 
 @st.cache_data

@@ -6,7 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.app_data import load_eval, load_metrics, readable
+from src.app_data import LABEL_SIZE, SECTION_SPACE, load_eval, load_metrics, readable
 from src.config import API_PRICES_CHECKED
 from src.formatting import (
     GRAY, INK, METHOD_LABELS, NEGATIVE, NEUTRAL, POSITIVE, SENTIMENT_LABELS, SOURCE_LABELS, TEAL, fmt_int, fmt_num,
@@ -36,23 +36,19 @@ table = pd.DataFrame({
     "F1 makro": [fmt_num(v["f1_macro"]) for v in methods.values()],
     "Czas na 1000 opinii": [fmt_seconds(v["seconds_per_1000"]) for v in methods.values()],
 })
-st.dataframe(table, hide_index=True, width="stretch", column_config={
-    "Trafność": st.column_config.TextColumn(
-        alignment="right", help="Jaka część opinii dostała dobrą ocenę. Ocena klienta: poniżej 3★ negatywna, "
-                                "3★ neutralna, powyżej 3★ pozytywna."),
-    "F1 makro": st.column_config.TextColumn(
-        alignment="right", help=f"Główna miara: średnia F1 z trzech klas, każda liczy się tak samo. Metoda, która zawsze "
-                                f"mówi „pozytywna”, ma trafność {fmt_pct(positive)}, ale F1 makro tylko "
-                                f"{fmt_num(2 * positive / (1 + positive) / 3)}."),
-    "Czas na 1000 opinii": st.column_config.TextColumn(
-        alignment="right", help=f"Zmierzony na {metrics['gpu']}. LLM: {metrics['llm_model']} przez Ollamę."),
-})
+right_aligned = st.column_config.TextColumn(alignment="right")
+st.dataframe(table, hide_index=True, width="content",
+             column_config={column: right_aligned for column in table.columns[1:]})
+# Short notes under the table instead of "?" tooltips, so they can be read without hovering.
+st.caption(f"Główna miara to F1 makro: metoda, która zawsze mówi „pozytywna”, ma {fmt_pct(positive)} trafności, "
+           f"ale F1 makro tylko {fmt_num(2 * positive / (1 + positive) / 3)}.")
 costs = api_costs(metrics["llm_tokens_per_1000"])
 links = ", ".join(f"[{c['model'].split(' (')[0]}]({c['source']})" for c in costs)
-st.caption(f"Wszystkie metody działały lokalnie, bez opłat. Przez płatne API LLM kosztowałby "
+st.caption(f"Wszystkie metody działały lokalnie ({metrics['gpu']}), bez opłat. Przez płatne API LLM kosztowałby "
            f"{fmt_num(min(c['pln'] for c in costs))}–{fmt_pln(max(c['pln'] for c in costs))} za 1000 opinii "
            f"(ceny z {API_PRICES_CHECKED}: {links}).")
 
+st.space(SECTION_SPACE)
 st.subheader("Które opinie sprawiają kłopot")
 per_class = pd.DataFrame([
     {"Metoda": METHOD_LABELS[m], "Klasa": SENTIMENT_LABELS[c], "F1": v["f1"][c]}
@@ -69,16 +65,16 @@ chart = alt.Chart(per_class).mark_bar(height=12, cornerRadius=3).encode(
                     scale=alt.Scale(domain=classes, range=[NEGATIVE, NEUTRAL, POSITIVE])),
     tooltip=["Metoda:N", "Klasa:N", alt.Tooltip("F1:Q", format=".2f")],
 )
-labels = chart.mark_text(align="left", dx=4, fontSize=13).encode(text="Etykieta:N", color=alt.value(INK))
-st.altair_chart(readable((chart + labels).properties(height=320)), width="stretch")
+labels = chart.mark_text(align="left", dx=4, fontSize=LABEL_SIZE).encode(text="Etykieta:N", color=alt.value(INK))
+st.altair_chart(readable((chart + labels).properties(height=400)), width="stretch")
 st.caption("Najtrudniejsze są opinie neutralne (3★): klient pisze o zaletach i wadach naraz.")
 
+st.space(SECTION_SPACE)
 st.subheader("Tematy: słownik czy LLM?")
 check = manual_check()
 if check:
-    st.markdown(f"Tematy są poprawne w **{fmt_pct(check['keywords'])}** opinii dla słownika i w "
-                f"**{fmt_pct(check['llm'])}** dla LLM (ręczna ocena {check['reviews']} losowych opinii).",
-                help="Opinia liczy się jako poprawna, gdy tematy i ich wydźwięk zgadzają się z jej treścią.")
+    st.markdown(f"Tematy i ich wydźwięk zgadzają się z treścią w **{fmt_pct(check['keywords'])}** opinii dla słownika "
+                f"i w **{fmt_pct(check['llm'])}** dla LLM (ręczna ocena {check['reviews']} losowych opinii).")
 counts = pd.DataFrame([
     {"Temat": TOPIC_LABELS[item["topic"]], "Źródło": SOURCE_LABELS[source]}
     for source in SOURCE_LABELS for raw in evaluated[f"topics_{source}"] for item in json.loads(raw)
@@ -88,10 +84,10 @@ chart = alt.Chart(counts).mark_bar(height=14, cornerRadius=3).encode(
     x=alt.X("Wzmianki:Q", title=f"Wzmianki o temacie w {fmt_int(n)} opiniach", axis=alt.Axis(format="d")),
     y=alt.Y("Temat:N", sort=list(TOPIC_LABELS.values()), title=None, axis=alt.Axis(labelLimit=200)),
     yOffset=alt.YOffset("Źródło:N", sort=sources),
-    color=alt.Color("Źródło:N", sort=sources, title=None, legend=alt.Legend(orient="top"),
+    color=alt.Color("Źródło:N", sort=sources, title=None, legend=alt.Legend(orient="top", labelLimit=0),
                     scale=alt.Scale(domain=sources, range=[GRAY, TEAL])),
     tooltip=["Temat:N", "Źródło:N", "Wzmianki:Q"],
 )
-st.altair_chart(readable(chart.properties(height=320)), width="stretch")
+st.altair_chart(readable(chart.properties(height=360)), width="stretch")
 st.caption(f"Słownik widzi temat tylko wtedy, gdy padnie słowo z listy; LLM rozumie sens. "
            f"{fmt_pct(metrics['llm_quotes_verbatim'])} cytatów LLM jest dosłownie w opinii, pozostałe aplikacja pomija.")

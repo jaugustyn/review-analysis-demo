@@ -87,6 +87,7 @@ zamiast pobierać własny (system blokuje jego niepodpisane pliki).
 
 ```
 app.py              aplikacja Streamlit: nawigacja
+assets/             logo w panelu bocznym
 views/              cztery ekrany aplikacji
 prepare_data.py     pobranie Allegro Reviews, słownika i opinii produktów demo z Ceneo
 analyze.py          cztery metody na opiniach testowych i produktach demo → precomputed/

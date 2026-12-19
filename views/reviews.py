@@ -5,7 +5,7 @@ import json
 import pandas as pd
 import streamlit as st
 
-from src.app_data import load_demo
+from src.app_data import SECTION_SPACE, load_demo
 from src.ceneo import product_link
 from src.formatting import METHOD_LABELS, SENTIMENT_LABELS, SOURCE_LABELS, md_escape, shorten
 from src.topics import TOPIC_LABELS
@@ -22,8 +22,6 @@ def stars(rating: float) -> str:
 
 
 st.title("Opinie")
-st.caption("Opinie produktów demo z Ceneo i werdykt każdej metody; pomyłki są zaznaczone kolorem. "
-           "Kliknij wiersz, aby zobaczyć całą opinię.")
 
 view = st.segmented_control("Pokaż", VIEWS, default=VIEWS[1], required=True)
 verdicts = evaluated[[f"sent_{m}" for m in METHOD_LABELS]]
@@ -34,13 +32,11 @@ elif view == VIEWS[2]:
 else:
     shown = evaluated
 shown = shown.reset_index(drop=True)
-st.caption(f"{len(shown)} opinii.")
 
 table = pd.DataFrame({
     "Ocena": shown["rating"].map(stars),
     "Opinia": shown["text"].map(lambda t: shorten(t, 140)),
     "Produkt": shown["product_title"].map(lambda t: shorten(t, 60)),
-    "Link": shown["product_id"].map(product_link),
     **{label: shown[f"sent_{m}"].map(SENTIMENT_LABELS) for m, label in SHORT_LABELS.items()},
 })
 misses = pd.DataFrame("", index=table.index, columns=table.columns)
@@ -49,23 +45,22 @@ for method, label in SHORT_LABELS.items():
 event = st.dataframe(table.style.apply(lambda _: misses, axis=None), hide_index=True, width="stretch", height=460,
                      on_select="rerun", selection_mode="single-row", key=f"reviews-{view}",
                      column_config={
-                         "Ocena": st.column_config.TextColumn(
-                             width=70, help="Ocena klienta: poniżej 3★ negatywna, 3★ neutralna, powyżej 3★ pozytywna."),
-                         "Opinia": st.column_config.TextColumn(width=240),
-                         "Produkt": st.column_config.TextColumn(width=150),
-                         "Link": st.column_config.LinkColumn(
-                             width=40, display_text=":material/open_in_new:",
-                             help="Strona produktu na Ceneo."),
-                         **{c: st.column_config.TextColumn(width=100) for c in SHORT_LABELS.values()},
+                         "Ocena": st.column_config.TextColumn(width=85),
+                         "Opinia": st.column_config.TextColumn(width=235),
+                         "Produkt": st.column_config.TextColumn(width=130),
+                         **{c: st.column_config.TextColumn(width=110) for c in SHORT_LABELS.values()},
                      })
+st.caption(f"Liczba opinii: {len(shown)}. Kolorem zaznaczone pomyłki, czyli werdykt inny niż ocena klienta: "
+           "poniżej 3★ negatywna, 3★ neutralna, powyżej 3★ pozytywna.")
 
-if not event.selection.rows:
-    st.stop()
-row = shown.iloc[event.selection.rows[0]]
-st.subheader(stars(row["rating"]))
-st.markdown(md_escape(row["text"]))
-st.caption(f"{row['date']:%d.%m.%Y} · według gwiazdek: {SENTIMENT_LABELS[row['sentiment']]} · "
-           f"[{md_escape(shorten(row['product_title'], 70))}]({product_link(row['product_id'])})")
+# Without a selection the first row is shown, so the screen is never empty.
+row = shown.iloc[event.selection.rows[0] if event.selection.rows else 0]
+st.space(SECTION_SPACE)
+st.subheader("Wybrana opinia")
+st.markdown(f"**{stars(row['rating'])}** · {row['date']:%d.%m.%Y} · według gwiazdek: "
+            f"{SENTIMENT_LABELS[row['sentiment']]} · "
+            f"[{md_escape(shorten(row['product_title'], 70))}]({product_link(row['product_id'])})")
+st.markdown(f"> {md_escape(row['text'])}")
 for column, (source, label) in zip(st.columns(2, gap="large"), SOURCE_LABELS.items()):
     column.markdown(f"**Tematy – {label}**")
     topics = json.loads(row[f"topics_{source}"])

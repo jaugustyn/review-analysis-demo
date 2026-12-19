@@ -17,7 +17,7 @@ Wybierz jeden z 10 produktów demo z Ceneo. Dla każdego aplikacja przeanalizowa
 czyli zwykle 10 opinii w kolejności wybranej przez Ceneo.
 
 - **Kafelki** na górze: ile opinii przeanalizowano i ile ma produkt na Ceneo, średnia ocena oraz odsetek opinii
-  pozytywnych (powyżej 3★) i negatywnych (poniżej 3★). Średnią wszystkich opinii z Ceneo pokazuje ikonka „?”.
+  pozytywnych (powyżej 3★) i negatywnych (poniżej 3★). Pod średnią jest średnia wszystkich opinii z Ceneo.
 - **Raport dla menedżera**: jedno zdanie o odbiorze produktu, zalety i rzeczy do poprawy. Pisze go LLM
   wyłącznie na podstawie tematów i cytatów z opinii. Gdy nikt niczego nie krytykuje, lista „Co poprawić” jest pusta.
 - **Tematy**: wykres pokazuje, ile opinii chwali (zielone, w prawo) lub krytykuje (pomarańczowe, w lewo) każdy
@@ -44,7 +44,7 @@ dla opinii z jej pierwszej strony: cztery metody, tematy i raport. Wynik wygląd
   więc analizujemy tylko pierwszą stronę.
 - Analiza 10 opinii trwa ok. pół minuty. Pierwsza po dłuższej przerwie jest wolniejsza, bo Ollama musi wczytać model.
 
-**Spróbuj:** wklej przykładowy link spod pola (Apple iPhone 15 256GB) i kliknij **Analizuj**. Zobaczysz 10 z 50
+**Spróbuj:** wklej przykładowy link spod pola (Apple iPhone 15 256GB) i kliknij **Analizuj**. Zobaczysz 10 z 49
 opinii ze średnią 4,6★. Raport wskaże jako problem zgodność z opisem i faktury – jeden klient dostał telefon,
 który według rachunku był używany, i nie dostał faktury VAT.
 
@@ -79,15 +79,15 @@ ocena klienta: poniżej 3★ to opinia negatywna, 3★ neutralna, powyżej 3★ 
   np. o jakości 667 zamiast 328 na 1006 opinii. Zdanie nad wykresem podaje wynik ręcznej oceny 50 losowych opinii:
   tematy są poprawne w 30% opinii dla słownika i w 70% dla LLM.
 
-Dlaczego główną miarą jest F1 makro, a nie trafność, wyjaśnia ikonka „?” przy nagłówku kolumny.
+Dlaczego główną miarą jest F1 makro, a nie trafność, wyjaśnia podpis pod tabelą.
 
 ## 4. Opinie
 
 ![Opinie](img/reviews.png)
 
 Opinie produktów demo z Ceneo z werdyktem każdej metody. Pomyłki (werdykt inny niż ocena klienta) są zaznaczone
-kolorem. Kolumna **Produkt** podaje, czego dotyczy opinia, a ikonka w kolumnie **Link** otwiera stronę produktu
-na Ceneo.
+kolorem. Kolumna **Produkt** podaje, czego dotyczy opinia. Pod tabelą jest cała wybrana opinia z linkiem do produktu
+na Ceneo i tematami znalezionymi przez słownik i przez LLM. Dopóki nie klikniesz wiersza, widać pierwszy.
 
 Przełącznik **Pokaż** filtruje tabelę:
 
