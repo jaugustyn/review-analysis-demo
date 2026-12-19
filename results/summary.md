@@ -1,6 +1,6 @@
 # Wyniki – Głos Klienta
 
-Wygenerowane przez `report.py` (29.10.2026) z wyników `analyze.py` z 2026-10-28.
+Wygenerowane przez `report.py` (19.12.2026) z wyników `analyze.py` z 2026-10-28.
 
 ## Dane
 
@@ -51,11 +51,14 @@ kurs średni NBP z 23.10.2026 (tabela 207/A/NBP/2026).
 | GPT-6 Luna (OpenAI) | 0,10 / 0,50 | 0,36 zł | https://developers.openai.com/api/docs/pricing |
 | Gemini 3.5 Flash-Lite (Google) | 0,30 / 2,50 | 1,47 zł | https://ai.google.dev/gemini-api/docs/pricing |
 
-## Tematy: słownik czy LLM
+## Tematy: słowa kluczowe czy LLM
+
+Słowa kluczowe: zdanie, w którym pada początek słowa z listy tematu (np. „zepsu”, „dostaw”), to jedna wzmianka;
+jej wydźwięk daje słownik wydźwięku, a zdania bez wydźwięku są pomijane. LLM sam wskazuje tematy i cytaty.
 
 Wzmianki o tematach w 1 006 opiniach:
 
-| Temat | Słownik słów kluczowych | LLM |
+| Temat | Słowa kluczowe | LLM |
 |---|---|---|
 | Jakość | 328 | 667 |
 | Zgodność z opisem | 218 | 361 |
@@ -65,9 +68,9 @@ Wzmianki o tematach w 1 006 opiniach:
 
 Cytaty LLM dosłownie obecne w opinii: 94% (pozostałe aplikacja pomija).
 
-Ręczna ocena 50 losowych opinii: tematy poprawne w 30% opinii dla słownika i 70% dla LLM.
+Ręczna ocena 50 losowych opinii: tematy poprawne w 30% opinii dla słów kluczowych i 70% dla LLM.
 
-## Przykłady, w których słownik się myli, a LLM nie
+## Przykłady, w których słownik wydźwięku się myli, a LLM nie
 
 - „klawiatura wbrew opisowi wcale nie pasuje do Lenovo G505. Nie wiem jak w innych modelach, ale w G505 po zamontowaniu zostają szpary! I to na tyle duże że nie tylko kurz może przedostać się do wnętrza układu. Miałem używaną do tego laptopa i tych szpary nie było, więc nie są one normą!” (1★) – słownik: pozytywna, LLM: negatywna
 - „dobry suwaczek, praktyczny” (4★) – słownik: neutralna, LLM: pozytywna

@@ -9,13 +9,13 @@ z nich.
 
 ## Ekrany
 
-- **Produkt** – zalety i skargi jednego z 10 produktów demo z Ceneo.pl według tematów, z cytatami, do wyboru
-  ze słownika albo z LLM, oraz raport dla menedżera.
+- **Produkt** – raport dla menedżera oraz zalety i skargi jednego z 10 produktów demo z Ceneo.pl według tematów,
+  z cytatami; tematy z LLM albo ze słów kluczowych.
 - **Analiza na żywo** – wklejasz link do dowolnego produktu na Ceneo, a aplikacja pobiera jego opinie i liczy
   to samo. Działa tylko przy lokalnym uruchomieniu; gdzie indziej ekran pokazuje zapisane wcześniej analizy
   trzech produktów.
-- **Porównanie metod** – trafność, F1 i czas analizy 1000 opinii dla czterech metod, szacunek kosztu
-  LLM w płatnych API oraz ręczna ocena tematów ze słownika i z LLM.
+- **Porównanie metod** – wniosek, która metoda do czego się opłaca: trafność, czas analizy 1000 opinii i szacunek
+  kosztu LLM w płatnych API, ręczna ocena tematów ze słów kluczowych i z LLM; F1 i wykresy w „Szczegółach”.
 - **Opinie** – opinie produktów demo z werdyktem każdej metody; widać, gdzie która metoda się myli.
 
 Jak korzystać z aplikacji, krok po kroku: [docs/tutorial.md](docs/tutorial.md).
@@ -78,8 +78,9 @@ zamiast pobierać własny (system blokuje jego niepodpisane pliki).
   2. TF-IDF + regresja logistyczna uczona na części treningowej Allegro Reviews,
   3. gotowy wielojęzyczny model z Hugging Face uczony na opiniach o produktach,
   4. LLM lokalnie przez Ollamę – zwraca też tematy i cytaty.
-- **Tematy** na dwa sposoby: słownik słów kluczowych (zdanie z początkiem słowa z listy, wydźwięk ze słownika
-  wydźwięku) albo LLM. Cytat z LLM, którego nie ma dosłownie w opinii, jest pomijany.
+- **Tematy** na dwa sposoby: słowa kluczowe (zdanie z początkiem słowa z listy tematu; liczy się, gdy słownik
+  wydźwięku daje mu ocenę różną od zera, i ta ocena decyduje o pochwale albo skardze) albo LLM. Cytat z LLM,
+  którego nie ma dosłownie w opinii, jest pomijany.
 - **Raport dla menedżera** pisze LLM na podstawie policzonych tematów i cytatów.
 - **Koszt API** to szacunek: liczba tokenów zużytych przez model lokalny razy ceny tanich modeli trzech firm
   (cenniki i data w `src/config.py`).
@@ -102,7 +103,7 @@ src/
   ceneo.py          pobranie opinii produktu ze strony Ceneo
   data.py           Allegro Reviews i sentyment z gwiazdek
   sentiment.py      słownik wydźwięku, TF-IDF, gotowy model
-  topics.py         tematy ze słownika słów kluczowych
+  topics.py         tematy ze słów kluczowych
   llm.py            LLM: sentyment, tematy i cytaty, raport
   pipeline.py       cztery metody na zbiorze opinii
   live.py           analiza na żywo

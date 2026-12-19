@@ -104,7 +104,7 @@ def topic_check(evaluated: pd.DataFrame) -> str:
                 "„tak” albo „nie” w kolumnach `poprawne_slownik` i `poprawne_llm` (czy tematy i ich wydźwięk "
                 "zgadzają się z treścią opinii), potem uruchom `report.py` ponownie.")
     return (f"Ręczna ocena {check['reviews']} losowych opinii: tematy poprawne w {fmt_pct(check['keywords'])} "
-            f"opinii dla słownika i {fmt_pct(check['llm'])} dla LLM.")
+            f"opinii dla słów kluczowych i {fmt_pct(check['llm'])} dla LLM.")
 
 
 def main() -> None:
@@ -183,7 +183,10 @@ LLM zużył średnio {fmt_int(tokens['input'])} tokenów wejściowych i {fmt_int
 
 {md_table(api)}
 
-## Tematy: słownik czy LLM
+## Tematy: słowa kluczowe czy LLM
+
+Słowa kluczowe: zdanie, w którym pada początek słowa z listy tematu (np. „zepsu”, „dostaw”), to jedna wzmianka;
+jej wydźwięk daje słownik wydźwięku, a zdania bez wydźwięku są pomijane. LLM sam wskazuje tematy i cytaty.
 
 Wzmianki o tematach w {fmt_int(metrics['eval_reviews'])} opiniach:
 
@@ -193,7 +196,7 @@ Cytaty LLM dosłownie obecne w opinii: {fmt_pct(metrics['llm_quotes_verbatim'])}
 
 {topic_check(evaluated)}
 
-## Przykłady, w których słownik się myli, a LLM nie
+## Przykłady, w których słownik wydźwięku się myli, a LLM nie
 
 {chr(10).join(f'- „{row.text}” ({row.rating:g}★) – słownik: {SENTIMENT_LABELS[row.sent_lexicon]}, LLM: {SENTIMENT_LABELS[row.sent_llm]}' for row in examples.itertuples())}
 
