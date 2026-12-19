@@ -1,4 +1,4 @@
-"""Głos Klienta – Streamlit entry point: page navigation.
+"""Analiza opinii – Streamlit entry point: page navigation.
 
 Run: uv run streamlit run app.py --server.port 8502
 """
@@ -7,7 +7,7 @@ import streamlit as st
 
 from src.config import METRICS_PATH, ROOT
 
-st.set_page_config(page_title="Głos Klienta", page_icon=":material/reviews:", layout="wide")
+st.set_page_config(page_title="Analiza opinii", page_icon=":material/reviews:", layout="wide")
 # The icon alone is shown when the sidebar is collapsed.
 st.logo(str(ROOT / "assets" / "logo.svg"), size="large", icon_image=str(ROOT / "assets" / "logo_icon.svg"))
 

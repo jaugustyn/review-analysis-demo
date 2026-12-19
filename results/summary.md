@@ -1,4 +1,4 @@
-# Wyniki – Głos Klienta
+# Wyniki – Analiza opinii
 
 Wygenerowane przez `report.py` (19.12.2026) z wyników `analyze.py` z 2026-10-28.
 

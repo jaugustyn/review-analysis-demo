@@ -139,7 +139,7 @@ def main() -> None:
     demo = pd.read_parquet(DEMO_RESULTS)
     shares = metrics["class_shares"]
 
-    report = f"""# Wyniki – Głos Klienta
+    report = f"""# Wyniki – Analiza opinii
 
 Wygenerowane przez `report.py` ({date.today():%d.%m.%Y}) z wyników `analyze.py` z {metrics['date']}.
 

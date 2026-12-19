@@ -1,6 +1,6 @@
-# Jak korzystać z Głosu Klienta
+# Jak korzystać z Analizy opinii
 
-Głos Klienta czyta polskie opinie o produkcie i pokazuje, co klienci chwalą, a na co narzekają, w pięciu tematach:
+Aplikacja czyta polskie opinie o produkcie i pokazuje, co klienci chwalą, a na co narzekają, w pięciu tematach:
 **jakość**, **zgodność z opisem**, **cena**, **dostawa** i **obsługa klienta**. Do każdego tematu podaje cytaty
 z opinii, a model językowy (LLM) pisze krótki raport dla menedżera. Aplikacja porównuje też cztery metody analizy,
 od prostego słownika po LLM.

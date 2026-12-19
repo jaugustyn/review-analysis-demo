@@ -1,4 +1,4 @@
-# Głos Klienta – analiza opinii klientów: od słownika do LLM
+# Analiza opinii klientów: od słownika do LLM
 
 Demo narzędzia, które z polskich opinii o produkcie wyciąga zalety i skargi według tematów (jakość, zgodność
 z opisem, cena, dostawa, obsługa klienta), z cytatami i krótkim raportem dla menedżera. Pokazuje też, jak cztery
